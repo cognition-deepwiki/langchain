@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests test_watch integration_tests help extended_tests
+.PHONY: all format lint test tests test_watch integration_tests help extended_tests coverage
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -8,6 +8,12 @@ TEST_FILE ?= tests/unit_tests/
 
 .EXPORT_ALL_VARIABLES:
 UV_FROZEN = true
+
+coverage:
+	uv run --group test pytest --cov=langchain_text_splitters \
+		--cov-report xml \
+		--cov-report term-missing:skip-covered \
+		tests/unit_tests/
 
 test tests:
 	uv run --group test pytest -n auto --disable-socket --allow-unix-socket $(TEST_FILE)

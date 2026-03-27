@@ -1,0 +1,90 @@
+codecov:
+  require_ci_to_pass: false
+
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+    patch:
+      default:
+        target: auto
+
+flags:
+  core:
+    paths:
+      - libs/core/langchain_core/
+    carryforward: true
+  langchain:
+    paths:
+      - libs/langchain/langchain_classic/
+    carryforward: true
+  langchain-v1:
+    paths:
+      - libs/langchain_v1/langchain/
+    carryforward: true
+  text-splitters:
+    paths:
+      - libs/text-splitters/langchain_text_splitters/
+    carryforward: true
+  anthropic:
+    paths:
+      - libs/partners/anthropic/langchain_anthropic/
+    carryforward: true
+  chroma:
+    paths:
+      - libs/partners/chroma/langchain_chroma/
+    carryforward: true
+  deepseek:
+    paths:
+      - libs/partners/deepseek/langchain_deepseek/
+    carryforward: true
+  exa:
+    paths:
+      - libs/partners/exa/langchain_exa/
+    carryforward: true
+  fireworks:
+    paths:
+      - libs/partners/fireworks/langchain_fireworks/
+    carryforward: true
+  groq:
+    paths:
+      - libs/partners/groq/langchain_groq/
+    carryforward: true
+  huggingface:
+    paths:
+      - libs/partners/huggingface/langchain_huggingface/
+    carryforward: true
+  mistralai:
+    paths:
+      - libs/partners/mistralai/langchain_mistralai/
+    carryforward: true
+  nomic:
+    paths:
+      - libs/partners/nomic/langchain_nomic/
+    carryforward: true
+  ollama:
+    paths:
+      - libs/partners/ollama/langchain_ollama/
+    carryforward: true
+  openai:
+    paths:
+      - libs/partners/openai/langchain_openai/
+    carryforward: true
+  perplexity:
+    paths:
+      - libs/partners/perplexity/langchain_perplexity/
+    carryforward: true
+  prompty:
+    paths:
+      - libs/partners/prompty/langchain_prompty/
+    carryforward: true
+  qdrant:
+    paths:
+      - libs/partners/qdrant/langchain_qdrant/
+    carryforward: true
+  xai:
+    paths:
+      - libs/partners/xai/langchain_xai/
+    carryforward: true

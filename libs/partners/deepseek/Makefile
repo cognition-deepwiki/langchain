@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests integration_tests help extended_tests
+.PHONY: all format lint test tests integration_tests help extended_tests coverage
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -12,6 +12,13 @@ integration_test integration_tests: TEST_FILE = tests/integration_tests/
 
 
 # unit tests are run with the --disable-socket flag to prevent network calls
+
+coverage:
+	uv run --group test pytest --cov=langchain_deepseek \
+		--cov-report xml \
+		--cov-report term-missing:skip-covered \
+		tests/unit_tests/
+
 test tests:
 	uv run --group test pytest --disable-socket --allow-unix-socket $(TEST_FILE)
 

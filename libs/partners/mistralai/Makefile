@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests integration_tests help extended_tests
+.PHONY: all format lint test tests integration_tests help extended_tests coverage
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -11,6 +11,13 @@ TEST_FILE ?= tests/unit_tests/
 INTEGRATION_TEST_FILE ?= tests/integration_tests/
 
 integration_test integration_tests: TEST_FILE=$(INTEGRATION_TEST_FILE)
+
+
+coverage:
+	uv run --group test pytest --cov=langchain_mistralai \
+		--cov-report xml \
+		--cov-report term-missing:skip-covered \
+		tests/unit_tests/
 
 test tests:
 	uv run --group test pytest $(TEST_FILE)
