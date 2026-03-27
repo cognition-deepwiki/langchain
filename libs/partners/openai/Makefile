@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests integration_tests help extended_tests
+.PHONY: all format lint test tests integration_tests help extended_tests coverage
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -13,6 +13,13 @@ integration_test integration_tests: TEST_FILE=tests/integration_tests/
 
 # unit tests are run with the --disable-socket flag to prevent network calls
 # use tiktoken cache to enable token counting without socket (internet) access
+
+coverage:
+	uv run --group test pytest --cov=langchain_openai \
+		--cov-report xml \
+		--cov-report term-missing:skip-covered \
+		tests/unit_tests/
+
 test tests:
 	mkdir -p tiktoken_cache
 	@if [ ! -f tiktoken_cache/9b5ad71b2ce5302211f9c61530b329a4922fc6a4 ]; then \

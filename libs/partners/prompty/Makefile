@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests integration_tests help extended_tests
+.PHONY: all format lint test tests integration_tests help extended_tests coverage
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -8,6 +8,13 @@ UV_FROZEN = true
 
 # Define a variable for the test file path.
 TEST_FILE ?= tests/unit_tests/
+
+
+coverage:
+	uv run --group test pytest --cov=langchain_prompty \
+		--cov-report xml \
+		--cov-report term-missing:skip-covered \
+		tests/unit_tests/
 
 test:
 	uv run --group test pytest $(TEST_FILE)

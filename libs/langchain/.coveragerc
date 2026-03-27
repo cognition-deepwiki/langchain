@@ -1,0 +1,3 @@
+[run]
+source = langchain_classic
+omit = tests/*

@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests integration_test integration_tests help
+.PHONY: all format lint test tests integration_test integration_tests help coverage
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -10,6 +10,13 @@ UV_FROZEN = true
 TEST_FILE ?= tests/unit_tests/
 
 integration_test integration_tests: TEST_FILE = tests/integration_tests/
+
+
+coverage:
+	uv run --group test pytest --cov=langchain_qdrant \
+		--cov-report xml \
+		--cov-report term-missing:skip-covered \
+		tests/unit_tests/
 
 test tests:
 	uv run --group test pytest --disable-socket --allow-unix-socket $(TEST_FILE)
